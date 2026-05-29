@@ -1,0 +1,15 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+const express_1 = require("express");
+const meetingController_1 = require("../controllers/meetingController");
+const meetingService_1 = require("../services/meetingService");
+const meetingRepository_1 = require("../repositories/meetingRepository");
+const router = (0, express_1.Router)();
+const meetingRepository = new meetingRepository_1.MeetingRepository();
+const meetingService = new meetingService_1.MeetingService(meetingRepository);
+const meetingController = new meetingController_1.MeetingController(meetingService);
+router.get('/', meetingController.getAllMeetings);
+router.post('/', meetingController.saveMeeting);
+router.delete('/:id', meetingController.deleteMeeting);
+router.post('/analyze', meetingController.analyzeMeeting);
+exports.default = router;
